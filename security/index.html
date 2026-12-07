@@ -5345,6 +5345,8 @@ const translations = {
     deep_reject_invalid_erc20: "Deep Scan not started — the address did not validate as an ERC-20 token.",
     deep_reject_chain_unavailable: "Deep Scan not started — the network could not be read right now.",
     deep_reject_market_unavailable: "Deep Scan not started — market data could not be read right now.",
+    deep_reject_security_unavailable: "Deep Scan not started — security checks could not be verified right now.",
+    deep_reject_honeypot_unverified: "Deep Scan not started — the honeypot test could not be completed for this token.",
     deep_reject_market: "Deep Scan paused — protected market verification was unavailable.",
     deep_reject_score: "Deep Scan paused — the protected Quick Scan score was unavailable.",
     deep_reject_solana_data: "Deep Scan not started — the Solana Quick Scan returned no usable security or market data.",
@@ -6075,6 +6077,31 @@ const translations = {
     st_erc20_unverified: "Contract code was found, but its token functions could not be read right now. Nothing was scored. Please try again in a moment.",
     st_market_unavailable: "Market data could not be read right now, so this token was not scored. Please try again in a minute.",
     st_market_cooldown: "Market data could not be read a moment ago. Please try again in a minute.",
+    // S-1: E-1 withheld answers and verified findings
+    st_security_unavailable: "Security checks could not be verified right now, so this token was not scored. Please try again in a minute.",
+    st_security_honeypot_unverified: "The honeypot test could not be completed for this token, so it was not scored. This is a gap in the available security data, not a temporary error.",
+    st_security_cooldown: "Security checks could not be verified a moment ago. Please try again in a minute.",
+    vf_title: "Verified risk findings (no score was given):",
+    vf_note: "Elofid's server check confirmed these findings. Other required checks could not be completed, so no score was given.",
+    vf_honeypot: "Honeypot — tokens cannot be sold.",
+    vf_sell_tax_high: "High sell tax ({pct}%) — exit may be impossible.",
+    vf_sell_tax_elevated: "Elevated sell tax ({pct}%).",
+    vf_buy_tax_high: "High buy tax ({pct}%).",
+    vf_cannot_sell: "Selling is restricted for token holders.",
+    vf_cannot_buy: "Buying is restricted.",
+    vf_owner_change_balance: "The owner can change token-holder balances.",
+    vf_hidden_owner: "Hidden owner — the contract may be controlled without visible ownership.",
+    vf_owner_can_reclaim: "The owner can reclaim ownership — a renounce may not be permanent.",
+    vf_selfdestruct: "Selfdestruct function — the contract can be destroyed.",
+    vf_mintable: "Mint capability — new tokens can be created.",
+    vf_blacklist: "Blacklist control — addresses can be blocked from trading.",
+    vf_transfer_pausable: "Transfers can be paused.",
+    vf_slippage_modifiable: "The trading tax or slippage can be changed.",
+    vf_b20_mintable: "Mint capability (B20 control) — new tokens can be created.",
+    vf_b20_transfer_pausable: "Transfers can be paused (B20 control).",
+    vf_b20_metadata_modifiable: "Token metadata can be changed (B20 control).",
+    vf_b20_blacklist: "Blacklist control (B20) — addresses can be blocked from trading.",
+    vf_b20_whitelist: "Whitelist control (B20) — trading may be limited to approved addresses.",
     st_market_engine_down: "Protected market engine temporarily unavailable. Please try again.",
     st_market_unverified_html: "<strong>Market verification unavailable.</strong><br>Provider data was collected, but Elofid did not reconcile cross-provider liquidity because the protected engine could not be reached.",
     st_score_engine_down: "Secure scoring engine temporarily unavailable. Please try again.",
@@ -6097,7 +6124,18 @@ const translations = {
     liq_th_target: "TARGET",
     liq_th_result: "RESULT",
     qs_thin_liq_warn: "⚠️ Thin liquidity — price impact/slippage may be extreme",
+    qs_partial_tax_both: "⚠️ Partial check: the buy and sell tax could not be verified, so they are not counted in this score.",
+    qs_partial_tax_buy: "⚠️ Partial check: the buy tax could not be verified, so it is not counted in this score.",
+    qs_partial_tax_sell: "⚠️ Partial check: the sell tax could not be verified, so it is not counted in this score.",
     qs_issuer_context: "Issuer context:",
+    qs_sol_server_pools_note: "Pools from Elofid's server market check (provider data, not an on-chain check).",
+    qs_sol_scored_liq_server: "Liquidity used for the score: {liq}, the server's total.",
+    qs_sol_scored_liq_lower: "Liquidity used for the score: {liq}. Your browser reported less than the server found, and the lower figure is used.",
+    qs_sol_scored_liq_none: "Liquidity used for the score: none (no pool with a USD figure).",
+    qs_sol_trading_age_verified: "Trading age used for the score: {age}, from the earliest pool with at least {usd}.",
+    qs_sol_trading_age_unverified: "Trading age used for the score: {age}, not verified (no dated pool with at least {usd}).",
+    qs_sol_trading_age_browser: "Trading age used for the score: {age}. Your browser reported a younger pool, and the younger date is used.",
+    qs_sol_trading_age_unknown: "Trading age used for the score: unknown (no pool date).",
     qs_sol_lp_note: "LP-lock status isn't shown for most pools above — Solana's major DEXes (Meteora, Orca) use NFT-based liquidity positions rather than simple burnable/lockable LP tokens, so there's no single reliable on-chain check the way there is for BSC/Ethereum.",
     rpc_best_badge: "⭐ Best",
     rpc_failed: "failed",
@@ -6396,6 +6434,8 @@ const translations = {
     deep_reject_invalid_erc20: "深度扫描未启动 — 该地址未通过 ERC-20 代币验证。",
     deep_reject_chain_unavailable: "深度扫描未启动 — 暂时无法读取网络。",
     deep_reject_market_unavailable: "深度扫描未启动 — 暂时无法读取市场数据。",
+    deep_reject_security_unavailable: "深度扫描未启动 — 暂时无法验证安全检查。",
+    deep_reject_honeypot_unverified: "深度扫描未启动 — 无法完成该代币的貔貅（honeypot）检测。",
     deep_reject_market: "深度扫描已暂停 — 受保护的市场验证暂不可用。",
     deep_reject_score: "深度扫描已暂停 — 受保护的 Quick Scan 评分暂不可用。",
     deep_reject_solana_data: "深度扫描未启动 — Solana Quick Scan 未返回可用的安全或市场数据。",
@@ -7126,6 +7166,31 @@ const translations = {
     st_erc20_unverified: "已找到合约代码，但暂时无法读取其代币函数。未进行评分。请稍后重试。",
     st_market_unavailable: "暂时无法读取市场数据，因此未对该代币评分。请一分钟后重试。",
     st_market_cooldown: "刚才无法读取市场数据。请一分钟后重试。",
+    // S-1: E-1 withheld answers and verified findings
+    st_security_unavailable: "暂时无法验证安全检查，因此未对该代币评分。请一分钟后重试。",
+    st_security_honeypot_unverified: "无法完成该代币的貔貅（honeypot）检测，因此未对其评分。这是现有安全数据的缺口，而不是临时错误。",
+    st_security_cooldown: "刚才无法验证安全检查。请一分钟后重试。",
+    vf_title: "已验证的风险发现（未给出评分）：",
+    vf_note: "以上发现已由 Elofid 服务器检查确认。其他必要检查未能完成，因此未给出评分。",
+    vf_honeypot: "Honeypot — 代币无法卖出。",
+    vf_sell_tax_high: "卖出税过高（{pct}%）— 可能无法退出。",
+    vf_sell_tax_elevated: "卖出税偏高（{pct}%）。",
+    vf_buy_tax_high: "买入税过高（{pct}%）。",
+    vf_cannot_sell: "代币持有者的卖出受到限制。",
+    vf_cannot_buy: "买入受到限制。",
+    vf_owner_change_balance: "所有者可以修改代币持有者的余额。",
+    vf_hidden_owner: "隐藏所有者 — 合约可能在没有可见所有权的情况下被控制。",
+    vf_owner_can_reclaim: "所有者可以收回所有权 — 放弃所有权可能不是永久的。",
+    vf_selfdestruct: "自毁函数 — 合约可以被销毁。",
+    vf_mintable: "增发功能 — 可以铸造新代币。",
+    vf_blacklist: "黑名单控制 — 可以禁止某些地址交易。",
+    vf_transfer_pausable: "转账可以被暂停。",
+    vf_slippage_modifiable: "交易税或滑点可以被修改。",
+    vf_b20_mintable: "增发功能（B20 控制）— 可以铸造新代币。",
+    vf_b20_transfer_pausable: "转账可以被暂停（B20 控制）。",
+    vf_b20_metadata_modifiable: "代币元数据可以被修改（B20 控制）。",
+    vf_b20_blacklist: "黑名单控制（B20）— 可以禁止某些地址交易。",
+    vf_b20_whitelist: "白名单控制（B20）— 交易可能仅限于获批地址。",
     st_market_engine_down: "受保护的市场引擎暂时不可用。请重试。",
     st_market_unverified_html: "<strong>市场验证不可用。</strong><br>已收集数据源信息，但由于无法连接受保护引擎，Elofid 未核对跨数据源的流动性。",
     st_score_engine_down: "安全评分引擎暂时不可用。请重试。",
@@ -7148,7 +7213,18 @@ const translations = {
     liq_th_target: "目标",
     liq_th_result: "结果",
     qs_thin_liq_warn: "⚠️ 流动性薄弱 — 价格冲击/滑点可能极高",
+    qs_partial_tax_both: "⚠️ 部分检查：无法验证买入税和卖出税，因此本评分未计入它们。",
+    qs_partial_tax_buy: "⚠️ 部分检查：无法验证买入税，因此本评分未计入该项。",
+    qs_partial_tax_sell: "⚠️ 部分检查：无法验证卖出税，因此本评分未计入该项。",
     qs_issuer_context: "发行方背景：",
+    qs_sol_server_pools_note: "这些池来自 Elofid 服务器的市场检查（服务商数据，不是链上检查）。",
+    qs_sol_scored_liq_server: "评分使用的流动性：{liq}，即服务器统计的总额。",
+    qs_sol_scored_liq_lower: "评分使用的流动性：{liq}。您的浏览器报告的数值低于服务器的结果，因此采用较低的数值。",
+    qs_sol_scored_liq_none: "评分使用的流动性：无（没有带美元数值的池）。",
+    qs_sol_trading_age_verified: "评分使用的交易时长：{age}，取自流动性至少 {usd} 的最早池。",
+    qs_sol_trading_age_unverified: "评分使用的交易时长：{age}，未经验证（没有流动性至少 {usd} 且带日期的池）。",
+    qs_sol_trading_age_browser: "评分使用的交易时长：{age}。您的浏览器报告了一个更新的池，因此采用较新的日期。",
+    qs_sol_trading_age_unknown: "评分使用的交易时长：未知（没有池的日期）。",
     qs_sol_lp_note: "上方大多数池未显示 LP 锁定状态 — Solana 主要 DEX（Meteora、Orca）使用基于 NFT 的流动性头寸，而不是可销毁/可锁定的简单 LP 代币，因此无法像 BSC/Ethereum 那样进行单一可靠的链上检查。",
     rpc_best_badge: "⭐ 最佳",
     rpc_failed: "失败",
@@ -7447,6 +7523,8 @@ const translations = {
     deep_reject_invalid_erc20: "لم يبدأ الفحص العميق — لم يتم التحقق من العنوان كرمز ERC-20.",
     deep_reject_chain_unavailable: "لم يبدأ الفحص العميق — تعذّرت قراءة الشبكة الآن.",
     deep_reject_market_unavailable: "لم يبدأ الفحص العميق — تعذّرت قراءة بيانات السوق الآن.",
+    deep_reject_security_unavailable: "لم يبدأ الفحص العميق — تعذّر التحقق من فحوص الأمان الآن.",
+    deep_reject_honeypot_unverified: "لم يبدأ الفحص العميق — تعذّر إكمال فحص مصيدة البيع (Honeypot) لهذا التوكن.",
     deep_reject_market: "تم إيقاف الفحص العميق مؤقتًا — التحقق المحمي من السوق غير متاح.",
     deep_reject_score: "تم إيقاف الفحص العميق مؤقتًا — تقييم Quick Scan المحمي غير متاح.",
     deep_reject_solana_data: "لم يبدأ الفحص العميق — لم يُرجع Quick Scan على Solana بيانات أمان أو سوق قابلة للاستخدام.",
@@ -8177,6 +8255,31 @@ const translations = {
     st_erc20_unverified: "تم العثور على كود العقد، لكن تعذّرت قراءة وظائف التوكن الآن. لم يُمنح أي تقييم. يرجى المحاولة مرة أخرى بعد قليل.",
     st_market_unavailable: "تعذّرت قراءة بيانات السوق الآن، لذلك لم يُمنح هذا التوكن أي تقييم. يرجى المحاولة مرة أخرى بعد دقيقة.",
     st_market_cooldown: "تعذّرت قراءة بيانات السوق قبل لحظات. يرجى المحاولة مرة أخرى بعد دقيقة.",
+    // S-1: E-1 withheld answers and verified findings
+    st_security_unavailable: "تعذّر التحقق من فحوص الأمان الآن، لذلك لم يُمنح هذا التوكن أي تقييم. يرجى المحاولة مرة أخرى بعد دقيقة.",
+    st_security_honeypot_unverified: "تعذّر إكمال فحص مصيدة البيع (Honeypot) لهذا التوكن، لذلك لم يُمنح أي تقييم. هذا نقص في بيانات الأمان المتاحة، وليس خطأً مؤقتًا.",
+    st_security_cooldown: "تعذّر التحقق من فحوص الأمان قبل لحظات. يرجى المحاولة مرة أخرى بعد دقيقة.",
+    vf_title: "نتائج مخاطر تم التحقق منها (لم يُمنح أي تقييم):",
+    vf_note: "أكّد فحص خادم Elofid هذه النتائج. تعذّر إكمال فحوص مطلوبة أخرى، لذلك لم يُمنح أي تقييم.",
+    vf_honeypot: "Honeypot — لا يمكن بيع التوكنات.",
+    vf_sell_tax_high: "ضريبة بيع مرتفعة ({pct}%) — قد يكون الخروج مستحيلًا.",
+    vf_sell_tax_elevated: "ضريبة بيع مرتفعة نسبيًا ({pct}%).",
+    vf_buy_tax_high: "ضريبة شراء مرتفعة ({pct}%).",
+    vf_cannot_sell: "البيع مقيّد لحاملي التوكن.",
+    vf_cannot_buy: "الشراء مقيّد.",
+    vf_owner_change_balance: "يمكن للمالك تغيير أرصدة حاملي التوكن.",
+    vf_hidden_owner: "مالك مخفي — قد يُتحكَّم في العقد دون ملكية ظاهرة.",
+    vf_owner_can_reclaim: "يمكن للمالك استعادة الملكية — قد لا يكون التنازل عنها دائمًا.",
+    vf_selfdestruct: "دالة تدمير ذاتي — يمكن تدمير العقد.",
+    vf_mintable: "إمكانية السكّ — يمكن إنشاء توكنات جديدة.",
+    vf_blacklist: "تحكّم بالقائمة السوداء — يمكن منع عناوين من التداول.",
+    vf_transfer_pausable: "يمكن إيقاف التحويلات مؤقتًا.",
+    vf_slippage_modifiable: "يمكن تغيير ضريبة التداول أو الانزلاق.",
+    vf_b20_mintable: "إمكانية السكّ (تحكّم B20) — يمكن إنشاء توكنات جديدة.",
+    vf_b20_transfer_pausable: "يمكن إيقاف التحويلات مؤقتًا (تحكّم B20).",
+    vf_b20_metadata_modifiable: "يمكن تغيير البيانات الوصفية للتوكن (تحكّم B20).",
+    vf_b20_blacklist: "تحكّم بالقائمة السوداء (B20) — يمكن منع عناوين من التداول.",
+    vf_b20_whitelist: "تحكّم بالقائمة البيضاء (B20) — قد يقتصر التداول على عناوين معتمدة.",
     st_market_engine_down: "محرك السوق المحمي غير متاح مؤقتًا. يرجى المحاولة مرة أخرى.",
     st_market_unverified_html: "<strong>التحقق من السوق غير متاح.</strong><br>تم جمع بيانات المزودين، لكن Elofid لم يطابق السيولة بين المصادر لأنه تعذّر الوصول إلى المحرك المحمي.",
     st_score_engine_down: "محرك التقييم الآمن غير متاح مؤقتًا. يرجى المحاولة مرة أخرى.",
@@ -8199,7 +8302,18 @@ const translations = {
     liq_th_target: "الهدف",
     liq_th_result: "النتيجة",
     qs_thin_liq_warn: "⚠️ سيولة ضعيفة — قد يكون تأثير السعر/الانزلاق كبيرًا جدًا",
+    qs_partial_tax_both: "⚠️ فحص جزئي: تعذّر التحقق من ضريبة الشراء وضريبة البيع، لذلك لم تُحتسبا في هذا التقييم.",
+    qs_partial_tax_buy: "⚠️ فحص جزئي: تعذّر التحقق من ضريبة الشراء، لذلك لم تُحتسب في هذا التقييم.",
+    qs_partial_tax_sell: "⚠️ فحص جزئي: تعذّر التحقق من ضريبة البيع، لذلك لم تُحتسب في هذا التقييم.",
     qs_issuer_context: "سياق جهة الإصدار:",
+    qs_sol_server_pools_note: "المجمعات من فحص السوق على خادم Elofid (بيانات مزوّدين، وليست فحصًا على السلسلة).",
+    qs_sol_scored_liq_server: "السيولة المستخدمة في التقييم: {liq}، وهي إجمالي الخادم.",
+    qs_sol_scored_liq_lower: "السيولة المستخدمة في التقييم: {liq}. أبلغ متصفحك عن قيمة أقل مما وجده الخادم، لذا تُستخدم القيمة الأقل.",
+    qs_sol_scored_liq_none: "السيولة المستخدمة في التقييم: لا شيء (لا يوجد مجمع بقيمة بالدولار).",
+    qs_sol_trading_age_verified: "عمر التداول المستخدم في التقييم: {age}، من أقدم مجمع بسيولة لا تقل عن {usd}.",
+    qs_sol_trading_age_unverified: "عمر التداول المستخدم في التقييم: {age}، غير مُتحقَّق منه (لا يوجد مجمع مؤرَّخ بسيولة لا تقل عن {usd}).",
+    qs_sol_trading_age_browser: "عمر التداول المستخدم في التقييم: {age}. أبلغ متصفحك عن مجمع أحدث، لذا يُستخدم التاريخ الأحدث.",
+    qs_sol_trading_age_unknown: "عمر التداول المستخدم في التقييم: غير معروف (لا يوجد تاريخ لأي مجمع).",
     qs_sol_lp_note: "لا تظهر حالة قفل LP لمعظم المجمعات أعلاه — تستخدم منصات DEX الرئيسية على Solana (Meteora وOrca) مراكز سيولة قائمة على NFT بدلًا من رموز LP بسيطة قابلة للحرق أو القفل، لذلك لا يوجد فحص واحد موثوق على السلسلة كما هو الحال في BSC/Ethereum.",
     rpc_best_badge: "⭐ الأفضل",
     rpc_failed: "فشل",
@@ -8498,6 +8612,8 @@ const translations = {
     deep_reject_invalid_erc20: "Deep Scan не запущен — адрес не прошёл проверку как ERC-20 токен.",
     deep_reject_chain_unavailable: "Deep Scan не запущен — сейчас не удалось прочитать сеть.",
     deep_reject_market_unavailable: "Deep Scan не запущен — сейчас не удалось прочитать рыночные данные.",
+    deep_reject_security_unavailable: "Deep Scan не запущен — сейчас не удалось подтвердить проверки безопасности.",
+    deep_reject_honeypot_unverified: "Deep Scan не запущен — не удалось завершить проверку на honeypot для этого токена.",
     deep_reject_market: "Deep Scan приостановлен — защищённая проверка рынка недоступна.",
     deep_reject_score: "Deep Scan приостановлен — защищённый результат Quick Scan недоступен.",
     deep_reject_solana_data: "Deep Scan не запущен — Solana Quick Scan не вернул пригодных данных безопасности или рынка.",
@@ -9228,6 +9344,31 @@ const translations = {
     st_erc20_unverified: "Код контракта найден, но функции токена сейчас прочитать не удалось. Оценка не выставлена. Попробуйте ещё раз чуть позже.",
     st_market_unavailable: "Сейчас не удалось прочитать рыночные данные, поэтому токен не получил оценку. Попробуйте ещё раз через минуту.",
     st_market_cooldown: "Только что не удалось прочитать рыночные данные. Попробуйте ещё раз через минуту.",
+    // S-1: E-1 withheld answers and verified findings
+    st_security_unavailable: "Сейчас не удалось подтвердить проверки безопасности, поэтому токен не получил оценку. Попробуйте ещё раз через минуту.",
+    st_security_honeypot_unverified: "Не удалось завершить проверку на honeypot для этого токена, поэтому он не получил оценку. Это пробел в доступных данных безопасности, а не временная ошибка.",
+    st_security_cooldown: "Только что не удалось подтвердить проверки безопасности. Попробуйте ещё раз через минуту.",
+    vf_title: "Подтверждённые риски (оценка не выставлена):",
+    vf_note: "Серверная проверка Elofid подтвердила эти результаты. Другие обязательные проверки не удалось завершить, поэтому оценка не выставлена.",
+    vf_honeypot: "Honeypot — токены невозможно продать.",
+    vf_sell_tax_high: "Высокий налог на продажу ({pct}%) — выход может быть невозможен.",
+    vf_sell_tax_elevated: "Повышенный налог на продажу ({pct}%).",
+    vf_buy_tax_high: "Высокий налог на покупку ({pct}%).",
+    vf_cannot_sell: "Продажа для держателей токена ограничена.",
+    vf_cannot_buy: "Покупка ограничена.",
+    vf_owner_change_balance: "Владелец может изменять балансы держателей токена.",
+    vf_hidden_owner: "Скрытый владелец — контракт может управляться без видимого владения.",
+    vf_owner_can_reclaim: "Владелец может вернуть себе права — отказ от владения может быть не окончательным.",
+    vf_selfdestruct: "Функция самоуничтожения — контракт может быть уничтожен.",
+    vf_mintable: "Возможность выпуска — можно создавать новые токены.",
+    vf_blacklist: "Чёрный список — адресам можно запретить торговлю.",
+    vf_transfer_pausable: "Переводы можно приостановить.",
+    vf_slippage_modifiable: "Торговый налог или проскальзывание можно изменить.",
+    vf_b20_mintable: "Возможность выпуска (контроль B20) — можно создавать новые токены.",
+    vf_b20_transfer_pausable: "Переводы можно приостановить (контроль B20).",
+    vf_b20_metadata_modifiable: "Метаданные токена можно изменить (контроль B20).",
+    vf_b20_blacklist: "Чёрный список (B20) — адресам можно запретить торговлю.",
+    vf_b20_whitelist: "Белый список (B20) — торговля может быть ограничена одобренными адресами.",
     st_market_engine_down: "Защищённый рыночный движок временно недоступен. Попробуйте ещё раз.",
     st_market_unverified_html: "<strong>Проверка рынка недоступна.</strong><br>Данные провайдеров собраны, но Elofid не сверил ликвидность между источниками, так как защищённый движок недоступен.",
     st_score_engine_down: "Защищённый движок оценки временно недоступен. Попробуйте ещё раз.",
@@ -9250,7 +9391,18 @@ const translations = {
     liq_th_target: "ЦЕЛЬ",
     liq_th_result: "РЕЗУЛЬТАТ",
     qs_thin_liq_warn: "⚠️ Низкая ликвидность — влияние на цену и проскальзывание могут быть экстремальными",
+    qs_partial_tax_both: "⚠️ Частичная проверка: налог на покупку и продажу подтвердить не удалось, поэтому они не учтены в этой оценке.",
+    qs_partial_tax_buy: "⚠️ Частичная проверка: налог на покупку подтвердить не удалось, поэтому он не учтён в этой оценке.",
+    qs_partial_tax_sell: "⚠️ Частичная проверка: налог на продажу подтвердить не удалось, поэтому он не учтён в этой оценке.",
     qs_issuer_context: "Контекст эмитента:",
+    qs_sol_server_pools_note: "Пулы из рыночной проверки сервера Elofid (данные провайдеров, не проверка в блокчейне).",
+    qs_sol_scored_liq_server: "Ликвидность для оценки: {liq}, итог по данным сервера.",
+    qs_sol_scored_liq_lower: "Ликвидность для оценки: {liq}. Ваш браузер сообщил меньше, чем нашёл сервер, поэтому используется меньшее значение.",
+    qs_sol_scored_liq_none: "Ликвидность для оценки: нет (нет пула с оценкой в долларах).",
+    qs_sol_trading_age_verified: "Торговый возраст для оценки: {age}, по самому раннему пулу с ликвидностью не менее {usd}.",
+    qs_sol_trading_age_unverified: "Торговый возраст для оценки: {age}, не подтверждён (нет пула с датой и ликвидностью не менее {usd}).",
+    qs_sol_trading_age_browser: "Торговый возраст для оценки: {age}. Ваш браузер сообщил о более новом пуле, поэтому используется более поздняя дата.",
+    qs_sol_trading_age_unknown: "Торговый возраст для оценки: неизвестен (нет даты пула).",
     qs_sol_lp_note: "Статус блокировки LP не показан для большинства пулов выше — основные DEX в Solana (Meteora, Orca) используют позиции ликвидности на основе NFT, а не простые LP-токены, которые можно сжечь или заблокировать, поэтому единой надёжной ончейн-проверки, как в BSC/Ethereum, нет.",
     rpc_best_badge: "⭐ Лучший",
     rpc_failed: "ошибка",
@@ -10594,12 +10746,35 @@ function initPanels() {
     } finally { clearTimeout(tmr); }
   }
 
+  // S-1: an engine answer that is not a result keeps its code (E-1 withholds a score with HTTP 200 ok:false and a code).
+  // The Error message is the same as in r4, so every existing reader is unchanged.
+  function qsEngineError(j, status){
+    const e = new Error(j?.error || `secure_engine_http_${status}`);
+    e.code = typeof j?.error === "string" ? j.error : null; e.status = status; e.payload = (j && typeof j === "object") ? j : null;
+    return e;
+  }
+  // S-1: E-1 binds a market ticket to network + token + engine version and rejects a mismatch (HTTP 400). The ticket never
+  // changes an E-1 score, so the scan is retried once without it. v7.8 never sends this code.
   async function qsSecureEngineEvaluate(kind, input){
+    try { return await qsSecureEngineEvaluateOnce(kind, input); }
+    catch (e) {
+      if (kind === "evm" && e?.code === "market_ticket_mismatch" && input?.marketTicket) {
+        console.warn("Elofid engine: market ticket did not match this scan, retried without it");
+        return qsSecureEngineEvaluateOnce(kind, { ...input, marketTicket: null });
+      }
+      throw e;
+    }
+  }
+  async function qsSecureEngineEvaluateOnce(kind, input){
+    // S-1 r8 (E2R1-INT-REV-03, owner decision 2026-11-27): the engine's own provider checks can legitimately take up to
+    // about 7 s on Solana (E-2) and about 6 s on EVM (E-1, GoPlus sign-in then the security check). The page waits longer
+    // than the engine, with margin for the network: 9 s for Solana, 8 s for EVM. Every other call keeps 6.5 s.
+    const deadlineMs = kind === "solana" ? 9000 : (kind === "evm" ? 8000 : 6500);
     let lastErr = null;
     for (let attempt = 0; attempt < 2; attempt++) {
       const challenge = await qsGetSecureEngineChallenge(attempt > 0);
       const ctrl = new AbortController();
-      const tmr = setTimeout(() => ctrl.abort(), 6500);
+      const tmr = setTimeout(() => ctrl.abort(), deadlineMs);
       try {
         const res = await fetch(QS_SECURE_ENGINE_URL, {
           method: "POST",
@@ -10614,7 +10789,7 @@ function initPanels() {
         });
         const j = await res.json().catch(() => null);
         if (res.ok && j?.ok && j?.result) return j.result;
-        lastErr = new Error(j?.error || `secure_engine_http_${res.status}`);
+        lastErr = qsEngineError(j, res.status);
         if (res.status !== 401 || attempt > 0) throw lastErr;
         _qsEngineChallenge = { token:null, expiresAt:0 };
       } finally { clearTimeout(tmr); }
@@ -10781,7 +10956,12 @@ function initPanels() {
   // deep = the Deep result (EVM). Display only: the score and the engine input never read this.
   function qsHoneypotView(ev, deep){
     let quick;
-    if (!ev || ev.available !== true) quick = { state:"not_checked", type:"warn", value:"Unknown — check not performed (security data unavailable)" };
+    // S-1 (E-1 only): the engine's own security check. "server_detected" = it confirmed a honeypot (also when the browser's
+    // data did not report one), "client_only" = only the browser's data reported it.
+    if (ev?.serverCheck === "server_detected") quick = { state:"detected", type:"bad", value:"⚠️ Detected (confirmed by the server check)" };
+    else if (ev?.serverCheck === "client_only" && ev.isHoneypot === true) quick = { state:"detected", type:"bad", value:"⚠️ Reported only by the client-side check · not confirmed by the server check" };
+    else if (ev?.serverCheck === "server_clear" && ev.available !== true) quick = { state:"not_detected", type:"ok", value:"Not detected (server security check · sell not simulated)" };
+    else if (!ev || ev.available !== true) quick = { state:"not_checked", type:"warn", value:"Unknown — check not performed (security data unavailable)" };
     else if (ev.isHoneypot === true) quick = { state:"detected", type:"bad", value:"⚠️ Detected (external security check)" };
     else if (ev.isHoneypotKnown !== true) quick = { state:"not_checked", type:"warn", value:"Unknown — not reported by security data" };
     else if (ev.sellTaxKnown === true) quick = { state:"not_detected", type:"ok", value:"Not detected (external check · sell not simulated)" };
@@ -11598,6 +11778,25 @@ async function qsLiqCheckBasic(net, token, provider) {
     return qsLiqResult(any, rows, qsLiqRf);
   }
 
+  // S-1 r9 (S1R8-REVIEW-OBS-01): the footer line for the liquidity the score used, next to the server's pools.
+  function qsSolScoredLiqNote(liq){
+    const v = Number(liq?.scoredLiquidityUsd);
+    if (!(Number.isFinite(v) && v > 0) || liq?.scoredSource === "none") return tf("qs_sol_scored_liq_none");
+    const money = `~$${v.toLocaleString(undefined,{maximumFractionDigits:0})}`;
+    return tf(liq?.scoredSource === "browser_lower" ? "qs_sol_scored_liq_lower" : "qs_sol_scored_liq_server", { liq: money });
+  }
+  // S-1 r10 (DECISION-04): the footer line for the trading age the score used. Empty when the engine sends none.
+  function qsSolTradingAgeNote(liq){
+    const ta = liq?.tradingAge;
+    if (!ta) return "";
+    const d = Number(ta.days);
+    if (ta.days == null || !Number.isFinite(d) || d < 0) return tf("qs_sol_trading_age_unknown");
+    const age = "~" + (d >= 365 ? `${Math.floor(d/365)}y ${Math.floor((d%365)/30)}mo` : d >= 30 ? `${Math.floor(d/30)}mo` : d < 1 ? `${Math.max(0, Math.round(d*24))}h` : `${Math.floor(d)}d`);
+    if (ta.ageSource === "browser_younger") return tf("qs_sol_trading_age_browser", { age });
+    const th = Number(ta.thresholdUsd);
+    const usd = `$${(Number.isFinite(th) && th > 0 ? th : 25000).toLocaleString(undefined,{maximumFractionDigits:0})}`;
+    return tf(ta.verified === true ? "qs_sol_trading_age_verified" : "qs_sol_trading_age_unverified", { age, usd });
+  }
   function qsRenderLiquidityTable(container, liqRes, footerNote){
     if (!container) return;
     const rows = [...(liqRes?.rows || [])].sort((a, b) => {
@@ -11688,6 +11887,13 @@ async function qsLiqCheckBasic(net, token, provider) {
     };
   }
 
+  // S-1 r12 (R7-RES-01, owner 2026-12-03): the engine scored this token with a tax it could not verify (security state
+  // "partial", E-2 r7/r8). A missing tax carries no penalty, so the score must say so where it is shown.
+  function qsPartialCheckNote(rep){
+    const sv = rep?.meta?.engineVerification?.security;
+    if (!sv || sv.state !== "partial") return "";
+    return tf(sv.reason === "buy_tax_unknown" ? "qs_partial_tax_buy" : sv.reason === "sell_tax_unknown" ? "qs_partial_tax_sell" : "qs_partial_tax_both");
+  }
   function qsBuildMarkdownReport(rep){
     const lines = [];
     lines.push(`## Quick Scan — ${rep.chainName || rep.net}`);
@@ -11695,6 +11901,7 @@ async function qsLiqCheckBasic(net, token, provider) {
     lines.push(`Explorer: ${rep.explorer}`);
     const scorePresentation = qsKnownIssuerPresentation(rep);
     lines.push(`Score: **${rep.score}/100** (${scorePresentation.label || rep.overallText})`);
+    if (qsPartialCheckNote(rep)) lines.push(qsPartialCheckNote(rep)); // S-1 r12 (R7-RES-01)
     if (scorePresentation.known) lines.push(`Issuer context: ${scorePresentation.banner}`);
     lines.push("");
     lines.push(`### Signals`);
@@ -11782,6 +11989,7 @@ async function qsLiqCheckBasic(net, token, provider) {
     const lines=[
       `🔍 ${nameStr} · ${chainLabel}`,
       `Elofid ${rep.score}/100 · ${qsShareOverallLabel(qsKnownIssuerPresentation(rep).label || rep.overallText)}`,
+      ...(qsPartialCheckNote(rep) ? [qsPartialCheckNote(rep)] : []), // S-1 r12 (R7-RES-01)
       `💧 ${cxQsTr("qs_share_liquidity")}: ${liqText}`,
       good ? `✅ ${cxQsTr("qs_share_strong")}: ${qsShareCleanValue(good.title,24)} · ${compactValue(good.value,28)}` : `✅ ${cxQsTr("qs_share_strong")}: ${cxQsTr("qs_share_no_strong")}`,
       review ? `⚠️ ${cxQsTr("qs_share_review")}: ${qsShareCleanValue(review.title,24)}${reviewValue?` · ${reviewValue}`:""}` : `⚠️ ${cxQsTr("qs_share_review")}: ${cxQsTr("qs_share_no_review")}`,
@@ -12483,13 +12691,23 @@ async function qsLiqCheckBasic(net, token, provider) {
       }))
     };
   }
-  async function qsProtectedMarketReconcile(net, ds, gt){
+  // S-1 (T6): the engine labels the sources by position (0 = DexScreener, 1 = GeckoTerminal). A source that failed is sent
+  // as {source, unavailable:true} and a source that answered "no pool" as an empty source, so the order never shifts.
+  // The scanned token is sent too: E-1 binds its ticket to it, v7.8 ignores the field.
+  function qsProtectedMarketSlot(source, snapshot, srcState){
+    const s = qsProtectedMarketSource(source, snapshot);
+    if (s) return s;
+    if (srcState?.state === "unavailable") return { source, unavailable: true };
+    return { source, stale: false, sumLiquidityUsd: 0, pools: [] };
+  }
+  async function qsProtectedMarketReconcile(net, ds, gt, token, srcState){
     if (!QS_NEW_EVM_MARKET_NETS.has(net)) return null;
     const sources = [
-      qsProtectedMarketSource("DexScreener", ds),
-      qsProtectedMarketSource("GeckoTerminal", gt)
-    ].filter(Boolean);
-    return qsSecureEngineEvaluate("market", { net, sources });
+      qsProtectedMarketSlot("DexScreener", ds, srcState?.ds),
+      qsProtectedMarketSlot("GeckoTerminal", gt, srcState?.gt)
+    ];
+    const tokenAddress = /^0x[0-9a-fA-F]{40}$/.test(String(token || "")) ? String(token).toLowerCase() : undefined;
+    return qsSecureEngineEvaluate("market", tokenAddress ? { net, sources, tokenAddress } : { net, sources });
   }
 
   // P1-M: outcome of one market-source call, written into an optional out object. The returned value is unchanged.
@@ -12529,6 +12747,135 @@ async function qsLiqCheckBasic(net, token, provider) {
   // r2: judged against what the page SENT. The page's own liquidity control ("not_verified" once it listed any pool)
   // and its own liquidityUsd come back in the answer: 0 gives a "liquidity value" reason, > 0 gives a cap. So the
   // value reason is no longer accepted, and a cap only counts when the page did not send a positive value itself.
+  // S-1: provenance of an E-1 answer, or null for an answer without it (v7.8). Only E-1's own fields are read.
+  function qsEngineProvenance(ev){
+    const fp = ev?.fieldProvenance;
+    if (!fp || typeof fp !== "object" || Array.isArray(fp)) return null;
+    const hp = fp.isHoneypot || null;
+    // S-1 r2: "server_clear" = the server check knows the honeypot state, found none, and the browser sent nothing.
+    const honeypot = ev?.honeypotVerified === true ? "server_detected" : (hp && hp.chosen === "browser" && hp.verified !== true ? "client_only"
+      : (hp && hp.source === "server" && hp.state === "known" ? "server_clear" : null));
+    const pick = v => (v && typeof v === "object") ? { state: typeof v.state === "string" ? v.state : null, reason: typeof v.reason === "string" ? v.reason : null } : null;
+    return { fp, honeypot, honeypotVerified: ev?.honeypotVerified === true,
+      unverified: Array.isArray(ev?.unverifiedRiskSignals) ? ev.unverifiedRiskSignals.slice(0, 32) : [],
+      clientAbi: Array.isArray(ev?.clientAbiEvidenceSignals) ? ev.clientAbiEvidenceSignals.slice(0, 16) : [],
+      // S-1 r2: risks the server check confirmed (E-1 r6 on scored answers). The only source of a server-only row.
+      findings: qsVerifiedFindingsClean(ev?.verifiedFindings),
+      verification: { market: pick(ev?.marketVerification), security: pick(ev?.securityVerification) } };
+  }
+  // S-1: the report rows that are built from the browser's security data. p = a field's provenance from E-1:
+  //   chosen "server" + conflict → the server check reported a higher risk than the browser's data (never show the safer value)
+  //   chosen "browser" + not verified → a risk only the browser's data reported
+  //   verified → the server check confirmed it
+  const QS_PROV_CLIENT = " · client-side check only · not confirmed by the server check";
+  const QS_PROV_SERVER = " · confirmed by the server check";
+  // S-1 r5 (S1R4-OBS-01, owner-approved 2026-11-26): the Pause row is on-chain evidence, but every engine scores a
+  // provider pause signal when no on-chain pause was detected. Only the two on-chain-clean values are qualified, and the
+  // row never claims on-chain confirmation. Display only: no RPC, no score change.
+  const QS_PAUSE_ONCHAIN_CLEAN = ["No pause function found", "Not found in proxy bytecode · implementation not scanned"];
+  // S-1 r6 (P5i, owner-approved 2026-11-26): next to an on-chain pause finding, a provider signal is secondary evidence.
+  const QS_PAUSE_PROVIDER_G = "Provider-reported (GoPlus · not confirmed on-chain)";
+  const QS_PAUSE_ALSO_G = " · also provider-reported (GoPlus)", QS_PAUSE_ALSO_S = " · also provider-reported (server security check)";
+  const qsPauseOnChainFinding = v => typeof v === "string" && !QS_PAUSE_ONCHAIN_CLEAN.includes(v) && !v.startsWith("Provider-reported") && !v.includes(" · also provider-reported");
+  function qsApplyProviderPauseToRows(mini, gp){
+    if (!Array.isArray(mini) || gp?.transferPausable !== true) return mini;
+    return mini.map(r => (r && r.title === "Pause" && QS_PAUSE_ONCHAIN_CLEAN.includes(r.value))
+      ? { ...r, type: "warn", value: QS_PAUSE_PROVIDER_G, onChain: false }
+      : (r && r.title === "Pause" && qsPauseOnChainFinding(r.value)) ? { ...r, value: r.value + QS_PAUSE_ALSO_G } : r);
+  }
+  function qsApplyEngineProvenanceToRows(mini, gp, prov, hpEvidence, ctx){
+    if (!Array.isArray(mini) || !prov?.fp) return mini;
+    const fp = prov.fp, P = f => (fp[f] && typeof fp[f] === "object") ? fp[f] : null;
+    // S-1 r2: the server-confirmed findings (code → value). Provenance alone never adds a risk row.
+    const F = new Map((prov.findings || []).map(x => [x.code, x.value]));
+    const pctOf = v => typeof v === "number" && Number.isFinite(v) ? `${(v * 100).toFixed(1)}%` : null;
+    const serverHigher = f => P(f)?.chosen === "server" && P(f)?.conflict === true;
+    const clientOnly = f => P(f)?.chosen === "browser" && P(f)?.verified !== true;
+    const rows = mini.map(r => {
+      if (!r || typeof r !== "object") return r;
+      if (r.title === "Honeypot" && hpEvidence?.serverCheck) { const v = qsHoneypotView(hpEvidence, null); return { ...r, type: v.type, value: v.value, hpState: v.state }; }
+      const tax = { "Sell Tax": "sellTax", "Buy Tax": "buyTax" }[r.title];
+      if (tax) {
+        // The answer carries no server value, and the engine writes a tax note only above 5 %, so the row states the fact itself.
+        if (serverHigher(tax)) {
+          // S-1 r2: the server value when the engine reports it (a tax above 5 %), otherwise the fact itself.
+          const sv = tax === "sellTax" ? (F.get("sell_tax_high") ?? F.get("sell_tax_elevated")) : F.get("buy_tax_high");
+          return pctOf(sv) ? { ...r, type: sv > 0.15 ? "bad" : "warn", value: `${pctOf(sv)} per the server check` } : { ...r, type: r.type === "bad" ? "bad" : "warn", value: `Higher than ${r.value} per the server check` };
+        }
+        if (clientOnly(tax) && Number(gp?.[tax]) > 0) return { ...r, value: r.value + QS_PROV_CLIENT };
+        // S-1 r11 (LIVE-01): the server check has no tax figure and only the browser's data has one. A missing tax is
+        // unknown, never a verified 0 %, so the browser's figure is not shown as the value.
+        if (P(tax)?.state === "browser_only" && P(tax)?.chosen === "none") return { ...r, type: "warn", value: "Unknown · not confirmed by the server check" };
+        return r;
+      }
+      const flag = { "Hidden Owner": "hiddenOwner", "Ownership Risk": "canTakeBackOwnership", "Selfdestruct": "selfdestructDetected" }[r.title];
+      if (flag) return { ...r, value: r.value + (P(flag)?.verified === true ? QS_PROV_SERVER : clientOnly(flag) ? QS_PROV_CLIENT : "") };
+      if (r.title === "Mint") {
+        // S-1 r3 (S1R3-OWN-01): a provider mint flag only the server check reported gets the row r4 shows for a
+        // provider-reported mint, attributed to the server check. On-chain findings are left as they are.
+        const onChainClean = r.value === "Not detected" || r.value === "Not found in proxy bytecode · implementation not scanned";
+        // S-1 r4: or the server's "mintable" finding (E-1 r7), also when the browser sent no value at all.
+        // S-1 r6 (S1R5-OBS-01): a provider mint row only the browser reported says so, as Hidden Owner etc. do.
+        if (/^Provider-reported \(GoPlus( B20)? · not independently confirmed\)$/.test(r.value) && clientOnly("isMintableFlag")) return { ...r, value: r.value + QS_PROV_CLIENT };
+        if (!(serverHigher("isMintableFlag") || F.has("mintable")) || !onChainClean) return r;
+        return ctx?.wrappedNative ? { ...r, type: "ok", value: "Native wrapping behavior (expected for canonical wrapped token)", onChain: false }
+          : { ...r, type: "warn", value: "Provider-reported (server security check · not independently confirmed)", onChain: false };
+      }
+      if (r.title === "Pause") {
+        // S-1 r5 (S1R4-OBS-01): a pause signal only the server check reported (conflict, or the E-1 r7 code).
+        // S-1 r6 (S1R5-OBS-01): only the browser reported the provider pause → say so (the row, or its secondary note).
+        if ((r.value === QS_PAUSE_PROVIDER_G || r.value.endsWith(QS_PAUSE_ALSO_G)) && clientOnly("transferPausable")) return { ...r, value: r.value + QS_PROV_CLIENT };
+        const serverOnlyPause = serverHigher("transferPausable") || F.has("transfer_pausable");
+        // S-1 r6 (P5i): a server-only signal next to an on-chain finding is secondary evidence, the finding stays.
+        if (serverOnlyPause && qsPauseOnChainFinding(r.value)) return { ...r, value: r.value + QS_PAUSE_ALSO_S };
+        if (!serverOnlyPause || !QS_PAUSE_ONCHAIN_CLEAN.includes(r.value)) return r;
+        return { ...r, type: "warn", value: "Provider-reported (server security check · not confirmed on-chain)", onChain: false };
+      }
+      if (r.title === "Advanced Controls (B20)" || r.title === "Trade Restrictions (B20)") {
+        // S-1 r3 (S1R2-REV-01): every B20 control is stated on its own, with where it came from. A server-confirmed
+        // control never sits next to the browser's clean wording. The colour is r4's formula on the merged controls.
+        const b = gp?.b20 || {};
+        const CODE = { cannotSell: "cannot_sell", cannotBuy: "cannot_buy", ownerChangeBalance: "owner_change_balance",
+          // S-1 r4: the E-1 r7 B20 findings
+          mintable: "b20_mintable", transferPausable: "b20_transfer_pausable", metadataModifiable: "b20_metadata_modifiable", blacklist: "b20_blacklist", whitelist: "b20_whitelist" };
+        const byServerOnly = f => b[f] !== true && (serverHigher("b20." + f) || (CODE[f] ? F.has(CODE[f]) : false));
+        const byClientOnly = f => b[f] === true && clientOnly("b20." + f);
+        const on = f => b[f] === true || byServerOnly(f);
+        const tag = f => byServerOnly(f) ? " (server check)" : byClientOnly(f) ? " (client-side check only)" : "";
+        if (r.title === "Advanced Controls (B20)") {
+          const fs = [["mintable","mint"],["transferPausable","pause"],["ownerChangeBalance","balance edit"],["metadataModifiable","metadata edit"],["blacklist","blacklist"],["whitelist","whitelist"]];
+          if (!fs.some(([f]) => byServerOnly(f) || byClientOnly(f))) return r;
+          const value = fs.filter(([f]) => on(f)).map(([f, label]) => label + tag(f)).join(", ") || "No flagged advanced controls";
+          const type = (on("ownerChangeBalance") || on("cannotSell")) ? "bad" : (on("whitelist") || on("metadataModifiable") || on("cannotBuy") || on("mintable") || on("transferPausable") || on("blacklist")) ? "warn" : "ok";
+          return { ...r, type, value };
+        }
+        if (!["cannotSell","cannotBuy"].some(f => byServerOnly(f) || byClientOnly(f))) return r;
+        const part = (f, known, yes, no, unknown) => on(f) ? yes + tag(f) : (b[known] === true ? no : unknown);
+        const value = [part("cannotSell", "cannotSellKnown", "sell restricted", "no sell restriction flagged", "sell status unknown"),
+          part("cannotBuy", "cannotBuyKnown", "buy restricted", "no buy restriction flagged", "buy status unknown")].join(" · ");
+        const sellKnown = b.cannotSellKnown === true || byServerOnly("cannotSell"), buyKnown = b.cannotBuyKnown === true || byServerOnly("cannotBuy");
+        const type = on("cannotSell") ? "bad" : (on("cannotBuy") || !sellKnown || !buyKnown) ? "warn" : "ok";
+        return { ...r, type, value };
+      }
+      return r;
+    });
+    // A risk the server check reported that the browser's data did not: its own row (the r4 rows exist only when the
+    // browser reported the risk).
+    // S-1 r2 (S1-REV-01): also when the browser sent no security data, from the server-confirmed findings.
+    const has = title => rows.some(r => r?.title === title) || add.some(r => r.title === title);
+    const add = [];
+    for (const [f, code, title, value] of [["hiddenOwner","hidden_owner","Hidden Owner","Detected by the server check"],["canTakeBackOwnership","owner_can_reclaim","Ownership Risk","Can reclaim · detected by the server check"],["selfdestructDetected","selfdestruct","Selfdestruct","Detected by the server check"]])
+      if ((serverHigher(f) || F.has(code)) && !has(title)) add.push({ type: "bad", title, value });
+    const sellV = F.get("sell_tax_high") ?? F.get("sell_tax_elevated");
+    if (pctOf(sellV) && !has("Sell Tax")) add.push({ type: sellV > 0.15 ? "bad" : "warn", title: "Sell Tax", value: `${pctOf(sellV)} per the server check` });
+    if (pctOf(F.get("buy_tax_high")) && !has("Buy Tax")) add.push({ type: "bad", title: "Buy Tax", value: `${pctOf(F.get("buy_tax_high"))} per the server check` });
+    if ((F.has("cannot_sell") || F.has("cannot_buy")) && !has("Trade Restrictions (B20)"))
+      add.push({ type: F.has("cannot_sell") ? "bad" : "warn", title: "Trade Restrictions (B20)", value: [F.has("cannot_sell") ? "sell restricted" : null, F.has("cannot_buy") ? "buy restricted" : null].filter(Boolean).join(" · ") + " · detected by the server check" });
+    // S-1 r4: every B20 control the server check reported (E-1 r7), in r4's order and with r4's labels and colours.
+    const advB20 = [["b20_mintable","mint"],["b20_transfer_pausable","pause"],["owner_change_balance","balance edit"],["b20_metadata_modifiable","metadata edit"],["b20_blacklist","blacklist"],["b20_whitelist","whitelist"]].filter(([c]) => F.has(c));
+    if (advB20.length && !has("Advanced Controls (B20)")) add.push({ type: F.has("owner_change_balance") ? "bad" : "warn", title: "Advanced Controls (B20)", value: advB20.map(([, l]) => l).join(", ") + " · detected by the server check" });
+    return add.length ? [...rows, ...add] : rows;
+  }
   function qsEngineRecoveredLiquidity(ev, sent){
     const lc = String(ev?.liquidityControl?.liquidityControlStatus || "");
     const d = ev?.marketLiquidityDiagnostics;
@@ -12550,11 +12897,18 @@ async function qsLiqCheckBasic(net, token, provider) {
     const ts = Number(qsMarketMarkerRead()?.[ckey]?.ts), age = qsNowTs() - ts;
     return Number.isFinite(ts) && age >= 0 && age < QS_MARKET_MARKER_TTL;
   }
-  function qsMarketMarkerWrite(ckey){
+  // S-1: the marker also records why the scan was not scored (market | security) and the engine's verified findings
+  // (codes and values only), so a rescan inside the 60 s shows the same message. A P1-M entry has no reason: market.
+  function qsMarketMarkerEntry(ckey){
+    const e = qsMarketMarkerRead()?.[ckey];
+    // S-1 r11: the honeypot reason survives the marker too (S1R11-OWN-01).
+    return e && typeof e === "object" ? { reason: (e.reason === "security" || e.reason === "security_honeypot") ? e.reason : "market", vf: Array.isArray(e.vf) ? e.vf : [] } : { reason: "market", vf: [] };
+  }
+  function qsMarketMarkerWrite(ckey, extra){
     try {
       const now = qsNowTs(), o = qsMarketMarkerRead();
       for (const k of Object.keys(o)) { const t = Number(o[k]?.ts); if (!Number.isFinite(t) || now - t >= QS_MARKET_MARKER_TTL || now - t < 0) delete o[k]; }
-      o[ckey] = { ts: now };
+      o[ckey] = { ts: now, ...(extra && typeof extra === "object" ? extra : {}) };
       const keys = Object.keys(o).sort((a, b) => Number(o[b].ts) - Number(o[a].ts));
       for (const k of keys.slice(QS_MARKET_MARKER_MAX)) delete o[k];
       localStorage.setItem(QS_MARKET_MARKER_KEY, JSON.stringify(o));
@@ -12562,17 +12916,44 @@ async function qsLiqCheckBasic(net, token, provider) {
   }
   // No score, no verdict, no report: the page goes back to its input state with a status line. Same pattern as the
   // P-A unavailable network state.
-  function qsShowMarketUnavailable(st, out, cache, ckey, mode){
+  // S-1: reason = "market" (P1-M, and E-1 market_liquidity_unverified) or "security" (E-1 security_checks_unverified).
+  // vf = the engine's verifiedFindings: risks its own server check confirmed. They are shown, still with no score.
+  function qsShowMarketUnavailable(st, out, cache, ckey, mode, reason, vf){
+    // S-1 r11 (LIVE-01): "security_honeypot" = the engine had no honeypot verdict at all. Not a temporary error.
+    const hpMissing = reason === "security_honeypot";
+    const why = (reason === "security" || hpMissing) ? "security" : "market";
+    const findings = qsVerifiedFindingsClean(vf);
     _qsRenderedRep = null;
-    try { cxDeepCoreRejected(cxDeepTr("deep_reject_market_unavailable")); } catch {}
+    try { cxDeepCoreRejected(cxDeepTr(hpMissing ? "deep_reject_honeypot_unverified" : why === "security" ? "deep_reject_security_unavailable" : "deep_reject_market_unavailable")); } catch {}
     cxQsSetScanning(false);
     cxQsSetMode("input");
     if (out) { out.className = "status info"; out.style.display = "block"; out.innerHTML = t(currentLang, "qs_ready_html") || "<strong>Ready.</strong>"; }
     if (mode === "fresh") {
       try { if (cache && ckey && cache[ckey]) { delete cache[ckey]; saveQsCache(cache); } } catch {}
-      qsMarketMarkerWrite(ckey);
+      qsMarketMarkerWrite(ckey, (why === "security" || findings.length) ? { reason: hpMissing ? "security_honeypot" : why, vf: findings } : null);
     }
-    setStatus(st, "warn", tf(mode === "fresh" ? "st_market_unavailable" : "st_market_cooldown"));
+    // The findings go into the status line: it is the element the page shows in input mode (the report area is hidden
+    // there), and the next scan clears it.
+    setStatus(st, "warn", tf(hpMissing ? "st_security_honeypot_unverified" : why === "security" ? (mode === "fresh" ? "st_security_unavailable" : "st_security_cooldown") : (mode === "fresh" ? "st_market_unavailable" : "st_market_cooldown")) + qsVerifiedFindingsHtml(findings));
+  }
+  // S-1: E-1 verifiedFindings → page texts in the 4 languages. Only known codes are shown, with no provider name.
+  // S-1 r4: + the nine E-1 r7 codes (server-reported controls). Unknown codes are still dropped.
+  const QS_VF_CODES = ["honeypot","sell_tax_high","sell_tax_elevated","buy_tax_high","cannot_sell","cannot_buy","owner_change_balance","hidden_owner","owner_can_reclaim","selfdestruct",
+    "mintable","blacklist","transfer_pausable","slippage_modifiable","b20_mintable","b20_transfer_pausable","b20_metadata_modifiable","b20_blacklist","b20_whitelist"];
+  function qsVerifiedFindingsClean(vf){
+    return (Array.isArray(vf) ? vf : []).filter(x => x && QS_VF_CODES.includes(x.code) && (x.verifiedBy === undefined || x.verifiedBy === "server_security_check"))
+      .slice(0, QS_VF_CODES.length).map(x => ({ code: x.code, value: typeof x.value === "number" && Number.isFinite(x.value) ? x.value : (x.value === true ? true : null) }));
+  }
+  function qsVerifiedFindingsHtml(findings){
+    if (!findings.length) return "";
+    // S-1 r4: a B20 control the engine also folded into the top-level flag is listed once, as the top-level finding.
+    const TWIN = { b20_mintable: "mintable", b20_blacklist: "blacklist", b20_transfer_pausable: "transfer_pausable" };
+    const codes = new Set(findings.map(x => x.code));
+    const items = findings.filter(x => !(TWIN[x.code] && codes.has(TWIN[x.code]))).map(x => {
+      const pct = typeof x.value === "number" ? (x.value * 100).toFixed(1) : "";
+      return `<li>${qsEscapeHtml(tf("vf_" + x.code, { pct }))}</li>`;
+    }).join("");
+    return `<div class="qs-verified-findings" style="margin-top:10px"><strong>${qsEscapeHtml(tf("vf_title"))}</strong><ul style="margin:6px 0;padding:0;padding-inline-start:18px">${items}</ul><div style="opacity:.8;font-size:.92em">${qsEscapeHtml(tf("vf_note"))}</div></div>`;
   }
 
   // ✅ FIX: DexScreener's response includes baseToken.name/symbol, which
@@ -14276,7 +14657,9 @@ async function qsLiqCheckBasic(net, token, provider) {
         earliestPairCreatedAt:cxDeepFinite(m?.deepMarketEarliestPoolMs??ds?.earliestPairCreatedAt),
         pools:marketPools,
         // P1-M: present only when a market source failed. An empty pool list is then "not read", not "no pool".
-        ...(m?.marketSources && typeof m.marketSources === "object" ? { sourceState: { liquidity: m.marketSources.degraded ? "unavailable" : "partial", engineRecovered: m.marketSources.engineRecovered === true } } : {})
+        ...(m?.marketSources && typeof m.marketSources === "object" ? { sourceState: { liquidity: m.marketSources.degraded ? "unavailable" : "partial", engineRecovered: m.marketSources.engineRecovered === true } } : {}),
+        // S-1 (E-1 only): the scoring engine's own market check. State and reason only, no provider or endpoint name.
+        ...(m?.engineVerification?.market && typeof m.engineVerification.market === "object" ? { engineVerification: { state: m.engineVerification.market.state ?? null, reason: m.engineVerification.market.reason ?? null } } : {})
       },
       evmCreation:net!=="solana"&&cr?{
         deployerAddress:cr.deployerAddress||null,creationTx:cr.creationTx||null,creationBlock:cxDeepFinite(cr.creationBlock),createdAt:cxDeepFinite(cr.createdAt)
@@ -14422,7 +14805,7 @@ async function qsLiqCheckBasic(net, token, provider) {
     }
 
     // P1-M: market data for this exact report key could not be read less than 60 s ago. No request, no score.
-    if (qsMarketMarkerActive(ckey)) { qsShowMarketUnavailable(st, out, null, ckey, "cooldown"); return; }
+    if (qsMarketMarkerActive(ckey)) { const me = qsMarketMarkerEntry(ckey); qsShowMarketUnavailable(st, out, null, ckey, "cooldown", me.reason, me.vf); return; }
 
     const cfg = QS_NET?.[net];
     let read = getRP(net);
@@ -14705,7 +15088,7 @@ async function qsLiqCheckBasic(net, token, provider) {
     let newEvmMarketAgg = null;
     if (QS_NEW_EVM_MARKET_NETS.has(net)) {
       try {
-        newEvmMarketAgg = await qsProtectedMarketReconcile(net, dexscreener, geckoterminal);
+        newEvmMarketAgg = await qsProtectedMarketReconcile(net, dexscreener, geckoterminal, token, qsMarketSrc);
       } catch (marketEngineErr) {
         console.error("Elofid protected market engine unavailable:", marketEngineErr?.message || marketEngineErr);
         setStatus(st, "bad", tf("st_market_engine_down"));
@@ -14864,7 +15247,9 @@ async function qsLiqCheckBasic(net, token, provider) {
     // P1-M: which liquidity sources answered. A failed read is not "no pool".
     const qsMarket = qsMarketClassify({ ds: qsMarketSrc.ds, gt: qsMarketSrc.gt, onchainFailures: Number(rep?.liq?.readFailures || 0), onchainUnread: Number(rep?.liq?.unreadRows || 0), onchainThrew: qsOnchainLiqThrew, positive: qsLiqEvidence });
     if (qsMarket.abnormal) rep.meta.marketSources = qsMarket.record;
-    if (!qsMarket.degraded) cxArchiveWebPing(net, token);
+    // S-1 r2 (S1-REV-02, owner decision 2026-11-25): every validated token is pinged once, degraded or not, whatever the
+    // engine answers. The archive scans with its own engine: a ping only says "a user looked at this token".
+    cxArchiveWebPing(net, token);
 
     // v22 parity: choose a V2-style LP only when it is actually appropriate.
     // Do not call ERC20 LP-burn methods on V3/V4 concentrated-liquidity pools.
@@ -15286,6 +15671,15 @@ async function qsLiqCheckBasic(net, token, provider) {
         } : null
       });
     } catch (engineErr) {
+      // S-1: E-1 withholds a score it cannot verify (HTTP 200 ok:false). That is not an engine outage: the page shows the
+      // real cause, the engine's verified findings, and writes the 60 s marker. No score, report, cache, history or Deep.
+      if (engineErr?.code === "market_liquidity_unverified" || engineErr?.code === "security_checks_unverified") {
+        console.warn("Elofid scoring withheld:", engineErr.code);
+        // S-1 r11 (LIVE-01): the engine's exact reason, when it says the honeypot verdict is missing.
+        const secWhy = engineErr.payload?.securityVerification?.reason === "honeypot_verdict_missing" ? "security_honeypot" : "security";
+        qsShowMarketUnavailable(st, out, cache, ckey, "fresh", engineErr.code === "security_checks_unverified" ? secWhy : "market", engineErr.payload?.verifiedFindings);
+        return;
+      }
       console.error("Elofid secure engine unavailable:", engineErr?.message || engineErr);
       setStatus(st, "bad", tf("st_score_engine_down"));
       if (out) {
@@ -15297,13 +15691,13 @@ async function qsLiqCheckBasic(net, token, provider) {
     }
 
     // P1-M (owner decision 2026-11-18): a degraded scan keeps its score only if the scoring engine proved it found the
-    // pool itself. Otherwise: no score, no verdict, no report, no cache, no history, no archive, no exports.
+    // pool itself. Otherwise: no score, no verdict, no report, no cache, no history, no exports.
+    // S-1 r2: the archive ping no longer depends on this (owner decision 2026-11-25), it was sent above.
     if (qsMarket.degraded) {
       const recovered = qsEngineRecoveredLiquidity(secureEval, { liquidityUsd: Number.isFinite(liquidityUsdForScore) ? liquidityUsdForScore : null });
       rep.meta.marketSources = { ...qsMarket.record, engineRecovered: recovered };
       if (!recovered) { qsShowMarketUnavailable(st, out, cache, ckey, "fresh"); return; }
       rep.meta.liquidityEngineDetected = true;
-      cxArchiveWebPing(net, token);
     }
 
     const contractScore = Number(secureEval.contractScore ?? 0);
@@ -15674,6 +16068,18 @@ async function qsLiqCheckBasic(net, token, provider) {
 
     // Score-related review messages are produced by the protected engine.
     rep.redFlags = [...new Set((rep.redFlags || []).filter(Boolean))];
+    // S-1: E-1 only (a v7.8 answer has no fieldProvenance, so nothing changes). What the engine's own checks verified:
+    // developer data in rep.meta, and the verification state on the rows built from the browser's security data.
+    // Placed after the rows block so that block stays byte-identical to r4. Nothing here reaches the engine.
+    // S-1 r5 (S1R4-OBS-01): the browser's provider pause signal, with every engine (v7.8 too).
+    rep.mini = qsApplyProviderPauseToRows(rep.mini, goplus);
+    const qsProv = qsEngineProvenance(secureEval);
+    if (qsProv) {
+      rep.meta.honeypotEvidence = { ...(rep.meta.honeypotEvidence || {}), serverCheck: qsProv.honeypot };
+      rep.meta.engineVerification = qsProv.verification;
+      rep.meta.engineProvenance = { unverifiedRiskSignals: qsProv.unverified, clientAbiEvidenceSignals: qsProv.clientAbi, honeypotVerified: qsProv.honeypotVerified };
+      rep.mini = qsApplyEngineProvenanceToRows(rep.mini, goplus, qsProv, rep.meta.honeypotEvidence, { wrappedNative: isCanonicalWrappedNative });
+    }
     rep.json = safeJson(rep);
 
     cache[ckey] = { ts: qsNowTs(), rep };
@@ -15733,6 +16139,9 @@ async function qsLiqCheckBasic(net, token, provider) {
       cxCountTokenScan(cached.rep);
       return;
     }
+
+    // S-1 r7 (E-2): the server's market check could not read this token less than 60 s ago. No request, no score.
+    if (qsMarketMarkerActive(ckey)) { const me = qsMarketMarkerEntry(ckey); qsShowMarketUnavailable(st, out, null, ckey, "cooldown", me.reason, me.vf); return; }
 
     cxDeepPrime("solana", token);
 
@@ -15997,6 +16406,13 @@ async function qsLiqCheckBasic(net, token, provider) {
         } : null
       });
     } catch (engineErr) {
+      // S-1 r7 (E-2): the engine withholds a Solana score its own market check could not verify (HTTP 200 ok:false).
+      // Not an outage: the same page state as on EVM, with the 60 s marker. No score, report, cache, history or Deep.
+      if (engineErr?.code === "market_liquidity_unverified") {
+        console.warn("Elofid scoring withheld:", engineErr.code);
+        qsShowMarketUnavailable(st, out, cache, ckey, "fresh", "market", engineErr.payload?.verifiedFindings);
+        return;
+      }
       console.error("Elofid secure engine unavailable:", engineErr?.message || engineErr);
       setStatus(st, "bad", tf("st_score_engine_down"));
       if (out) {
@@ -16218,6 +16634,41 @@ async function qsLiqCheckBasic(net, token, provider) {
           ? `DEX Liquidity: ~$${Number(liqUsd).toLocaleString(undefined,{maximumFractionDigits:0})}`
           : "Liquidity not reported (possibly bonding-curve / pre-graduation)"
       }];
+    }
+
+    // S-1 r8 (S1R7-OBS-01, owner decision 2026-11-27): with E-2 the score uses the pools the server's market check found.
+    // The table then lists those pools (largest first, the server's figures) instead of the browser's. Engines before E-2
+    // send no marketVerification on Solana: the browser's list above stays, exactly as before.
+    {
+      const sp = secureEval?.marketVerification && Array.isArray(secureEval?.marketRecovery?.pools) ? secureEval.marketRecovery.pools : null;
+      if (sp) {
+        const money = v => `~$${Number(v).toLocaleString(undefined,{maximumFractionDigits:0})}`;
+        const rows = sp.filter(p => p && p.pairAddress)
+          .slice().sort((a, b) => (Number(b.liquidityUsd) || 0) - (Number(a.liquidityUsd) || 0))
+          .map(p => {
+            const liqOk = Number.isFinite(Number(p.liquidityUsd)) && Number(p.liquidityUsd) > 0;
+            const volOk = Number.isFinite(Number(p.volumeUsd24h)) && Number(p.volumeUsd24h) > 0;
+            const gpMatch = gpDexByAddr.get(String(p.pairAddress).toLowerCase());
+            const note = `${liqOk ? `DEX Liquidity: ${money(p.liquidityUsd)}` : "Liquidity not reported"}${volOk ? ` • Vol 24h: ${money(p.volumeUsd24h)}` : ""}${gpMatch ? lpLockNote(gpMatch) : ""}`;
+            return { addr: String(p.pairAddress), type: String(p.dex || "DEX"), target: "pool", ok: liqOk, note };
+          });
+        // S-1 r9 (S1R8-REVIEW-OBS-01): the liquidity the score used, apart from the pools (the rows keep their own figures).
+        const scored = Number(secureEval?.liquidityUsd);
+        const scoredUsd = Number.isFinite(scored) && scored > 0 ? scored : null;
+        let scoredSource = secureEval?.marketVerification?.scoredLiquiditySource;
+        if (!["server", "browser_lower", "none"].includes(scoredSource)) {
+          // E-2 r2 sends no source: the scored figure below the server's own priced pools means the browser's lower figure.
+          const serverSum = sp.reduce((t, p) => t + (Number.isFinite(Number(p?.liquidityUsd)) && Number(p.liquidityUsd) > 0 ? Number(p.liquidityUsd) : 0), 0);
+          scoredSource = scoredUsd == null ? "none" : (serverSum > 0 && scoredUsd < serverSum * 0.999 ? "browser_lower" : "server");
+        }
+        // S-1 r10 (DECISION-04): the trading age the score used, and whether it is verified (E-2 r5 fields only).
+        const tmv = secureEval?.marketVerification;
+        const tradingAge = tmv && typeof tmv === "object" && "tradingAgeBasis" in tmv
+          ? { days: qsNumOrNull(secureEval?.ageDays), verified: tmv.tradingAgeVerified === true, basis: tmv.tradingAgeBasis, ageSource: tmv.ageSource, thresholdUsd: qsNumOrNull(tmv.tradingAgeThresholdUsd) }
+          : null;
+        rep.liq = { any: rows.length > 0, hint: rows.length ? "liquidity found" : "none", rows, source: "server",
+          scoredLiquidityUsd: scoredUsd, scoredSource: scoredUsd == null ? "none" : scoredSource, tradingAge };
+      }
     }
 
     rep.mini = [
@@ -16748,6 +17199,11 @@ async function qsLiqCheckBasic(net, token, provider) {
     const issuerPresentation = qsKnownIssuerPresentation(rep);
     const displayOverallText = issuerPresentation.label || rep.overallText;
     const scoreCls = issuerPresentation.authorityContext ? "qs-score-warn" : (score >= 85 ? "qs-score-ok" : score >= 50 ? "qs-score-warn" : "qs-score-bad");
+    // S-1 r12 (R7-RES-01): a partial security check is said right under the score.
+    const partialNote = qsPartialCheckNote(rep);
+    const partialCheckWarn = partialNote
+      ? `<div data-cx-partial-check="1" role="note" style="margin-top:10px;padding:9px 12px;background:rgba(255,193,7,.12);border:1px solid rgba(255,193,7,.38);border-radius:10px;font-size:12px;line-height:1.45;color:#ffd166;font-weight:700;">${qsEscapeHtml(partialNote)}</div>`
+      : "";
     const thinLiqWarn = (rep?.meta?.liqQuality === "tiny")
       ? `<div style="margin-top:10px;padding:8px 12px;background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.3);border-radius:10px;font-size:12px;color:#ff8a8a;font-weight:700;">${qsEscapeHtml(tf("qs_thin_liq_warn"))}</div>`
       : "";
@@ -16809,6 +17265,7 @@ async function qsLiqCheckBasic(net, token, provider) {
             ${ageBadgeHtml}
           </span>
         </div>
+        ${partialCheckWarn}
         <div class="qs-result-meta">
           <div class="qs-meta-item"><span class="qs-meta-label">${qMeta("quick_meta_network","Network")}</span><b>${qsEscapeHtml(rep.chainName || rep.net)}</b></div>
           <div class="qs-meta-item"><span class="qs-meta-label">${qMeta("quick_meta_token","Token")}</span><span class="mono qs-meta-value">${qsEscapeHtml(rep.token)}</span></div>
@@ -16830,7 +17287,9 @@ async function qsLiqCheckBasic(net, token, provider) {
         pairsWrap,
         rep.liq,
         rep.net === "solana"
-          ? tf("qs_sol_lp_note")
+          // S-1 r8: the server's pools carry their source. S-1 r9: and the liquidity the score used (qsSolScoredLiqNote).
+          // S-1 r10: and the trading age the score used (qsSolTradingAgeNote, empty before E-2 r5).
+          ? (rep.liq?.source === "server" ? tf("qs_sol_server_pools_note") + " " + qsSolScoredLiqNote(rep.liq) + " " + (qsSolTradingAgeNote(rep.liq) ? qsSolTradingAgeNote(rep.liq) + " " : "") : "") + tf("qs_sol_lp_note")
           : null
       );
     }
